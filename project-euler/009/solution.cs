@@ -6,7 +6,7 @@ namespace Euclids009
 	{
 		static void Main(string[] args)
 		{
-			int perimeter = 1000;
+			int perimeter = 1000000000;
 			int semiPerimeter = perimeter / 2;
 
 			(int factor1, int factor2) pair = SqrtFactors(semiPerimeter);
@@ -22,7 +22,7 @@ namespace Euclids009
 			int sideB = 2 * m * n;
 			int sideC = m2 + n2;
 			
-			int product = sideA * sideB * sideC;
+			double product = (double)sideA * (double)sideB * (double)sideC;
 			Console.WriteLine(product);
 		}
 		
@@ -31,7 +31,10 @@ namespace Euclids009
 		{
 			// Start with sqrt(semiperimeter / 2) lower bound as it is faster... (marginally)
 			// See written proof for more detail
-			int factor = (int)Math.Ceiling(Math.Sqrt(product / 2));
+			
+			// Floor + 1 to prevent perfect square roots where m = n
+			// Which doesn't work since SideC = (m**2 + n**2)
+			int factor = (int)Math.Floor(Math.Sqrt(product / 2) + 1);
 			int upperBound = (int)Math.Sqrt(product);
 
 			bool found = false;
@@ -45,7 +48,7 @@ namespace Euclids009
 					factor++;
 				}
 			}
-			
+
 			(int factor1, int factor2) pair;
 			pair.factor1 = product / factor;
 			pair.factor2 = factor;
